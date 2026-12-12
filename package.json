@@ -1,0 +1,11 @@
+{
+  "name": "simplificado",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PWA de previsão de chegada de ônibus da RMTC Goiânia",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "servir": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}
