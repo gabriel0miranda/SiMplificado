@@ -1,0 +1,115 @@
+"""Abre uma tela do aplicativo no Chromium sem interface e imprime o texto visível.
+
+Uso:
+  python3 ferramentas/ver-tela.py '#/ponto/1'
+  python3 ferramentas/ver-tela.py '#/ponto/1' --deve-conter 'Ponto 1' --deve-conter '022'
+  python3 ferramentas/ver-tela.py '#/ponto/954' --api-real
+
+Sem --api-real, o aplicativo usa o servidor falso (ferramentas/servidor-falso.py).
+Com --deve-conter, o script termina com código 1 se algum texto não aparecer.
+"""
+import argparse
+import html.parser
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+PORTA_APP = 8000
+PORTA_API_FALSA = 8124
+ELEMENTOS_VAZIOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+IGNORADOS = {'script', 'style', 'noscript', 'head'}
+
+
+class ExtratorDeTextoVisivel(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.pilha = []
+        self.partes = []
+
+    def handle_starttag(self, tag, atributos):
+        if tag in ELEMENTOS_VAZIOS:
+            return
+        oculto = any(nome == 'hidden' for nome, _ in atributos) or tag in IGNORADOS
+        self.pilha.append(oculto)
+
+    def handle_endtag(self, tag):
+        if tag in ELEMENTOS_VAZIOS:
+            return
+        if self.pilha:
+            self.pilha.pop()
+
+    def handle_data(self, dados):
+        if not any(self.pilha):
+            self.partes.append(dados)
+
+    def texto(self):
+        return ' '.join(' '.join(self.partes).split())
+
+
+def porta_ocupada(porta):
+    with socket.socket() as s:
+        return s.connect_ex(('127.0.0.1', porta)) == 0
+
+
+def iniciar(comando, porta):
+    if porta_ocupada(porta):
+        return None
+    processo = subprocess.Popen(comando, cwd=RAIZ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        if porta_ocupada(porta):
+            return processo
+        time.sleep(0.1)
+    processo.kill()
+    sys.exit(f'Não foi possível iniciar: {" ".join(comando)}')
+
+
+def main():
+    argumentos = argparse.ArgumentParser()
+    argumentos.add_argument('rota', help="parte depois do #, por exemplo '#/ponto/1'")
+    argumentos.add_argument('--api-real', action='store_true')
+    argumentos.add_argument('--deve-conter', action='append', default=[])
+    argumentos.add_argument('--espera-ms', type=int, default=6000)
+    opcoes = argumentos.parse_args()
+
+    navegador = os.environ.get('CHROMIUM') or shutil.which('chromium') or shutil.which('google-chrome')
+    if not navegador:
+        sys.exit('Chromium não encontrado. Defina a variável CHROMIUM com o caminho do navegador.')
+
+    processos = [iniciar([sys.executable, '-m', 'http.server', str(PORTA_APP), '--bind', '127.0.0.1'], PORTA_APP)]
+    if not opcoes.api_real:
+        processos.append(iniciar([sys.executable, 'ferramentas/servidor-falso.py'], PORTA_API_FALSA))
+
+    perfil = tempfile.mkdtemp(prefix='ver-tela-')
+    consulta = '' if opcoes.api_real else f'?api=http://127.0.0.1:{PORTA_API_FALSA}'
+    url = f'http://127.0.0.1:{PORTA_APP}/{consulta}{opcoes.rota}'
+    try:
+        resultado = subprocess.run(
+            [navegador, '--headless=new', '--no-sandbox', '--disable-gpu', f'--user-data-dir={perfil}',
+             f'--virtual-time-budget={opcoes.espera_ms}', '--dump-dom', url],
+            capture_output=True, text=True, timeout=90,
+        )
+    finally:
+        for processo in processos:
+            if processo is not None:
+                processo.kill()
+        shutil.rmtree(perfil, ignore_errors=True)
+
+    extrator = ExtratorDeTextoVisivel()
+    extrator.feed(resultado.stdout)
+    texto = extrator.texto()
+    print(f'URL: {url}')
+    print(texto)
+
+    faltando = [esperado for esperado in opcoes.deve_conter if esperado not in texto]
+    for esperado in faltando:
+        print(f'FALTOU: {esperado!r}', file=sys.stderr)
+    sys.exit(1 if faltando else 0)
+
+
+if __name__ == '__main__':
+    main()
