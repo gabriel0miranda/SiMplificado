@@ -4,7 +4,7 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 
 - [x] 01 — Esqueleto do projeto
 - [x] 02 — Configuração e catálogo de erros
-- [ ] 03 — Cliente HTTP com erros explicados
+- [x] 03 — Cliente HTTP com erros explicados
 - [ ] 04 — API: previsões de chegada
 - [ ] 05 — API: posição do ônibus
 - [ ] 06 — Validação do número do ponto e formatação de textos
