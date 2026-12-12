@@ -1,0 +1,27 @@
+{
+  "status": "true",
+  "mensagem": "",
+  "data": [
+    {
+      "Numero": 50500,
+      "PontoParada": {},
+      "Linha": {
+        "LinhaNumero": "022",
+        "LinhaItinerario": "Terminal Garavelo / T. Bandeiras / Campinas / Via Av. da Paz"
+      },
+      "Destino": {
+        "DestinoNome": "T GARAVELO"
+      },
+      "Posicao": {
+        "Latitude": -16.67078968,
+        "Longitude": -49.29376015
+      },
+      "Situacao": "Atrasado",
+      "Acessivel": 1,
+      "Previsao": {
+        "HoraChegadaPrevista": "2026-12-11T22:30:18-03:00",
+        "PrevisaoChegada": 3
+      }
+    }
+  ]
+}

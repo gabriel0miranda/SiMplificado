@@ -1,0 +1,97 @@
+{
+  "status": "true",
+  "mensagem": "",
+  "data": [
+    {
+      "Linha": "005",
+      "Destino": "T GARAVELO",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "50462",
+        "HoraChegadaPlanejada": "2026-12-11T22:53:32-03:00",
+        "HoraChegadaPrevista": "2026-12-11T22:53:27-03:00",
+        "PrevisaoChegada": 26
+      }
+    },
+    {
+      "Linha": "010",
+      "Destino": "T VEIGA JARDIM - VIA ZOROASTRO",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "20660",
+        "HoraChegadaPlanejada": "2026-12-11T23:03:52-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:03:52-03:00",
+        "PrevisaoChegada": 37
+      }
+    },
+    {
+      "Linha": "014",
+      "Destino": "PQ ATHENEU",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "20597",
+        "HoraChegadaPlanejada": "2026-12-11T22:56:27-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:04:32-03:00",
+        "PrevisaoChegada": 38
+      },
+      "Seguinte": {
+        "Qualidade": "Tabela Horária",
+        "NumeroOnibus": "0",
+        "HoraChegadaPlanejada": "2026-12-11T23:50:27-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:50:27-03:00",
+        "PrevisaoChegada": 83
+      }
+    },
+    {
+      "Linha": "022",
+      "Destino": "T GARAVELO",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "50500",
+        "HoraChegadaPlanejada": "2026-12-11T22:21:33-03:00",
+        "HoraChegadaPrevista": "2026-12-11T22:30:18-03:00",
+        "PrevisaoChegada": 3
+      },
+      "Seguinte": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "50295",
+        "HoraChegadaPlanejada": "2026-12-11T23:16:00-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:20:58-03:00",
+        "PrevisaoChegada": 54
+      }
+    },
+    {
+      "Linha": "174",
+      "Destino": "T HAILE PINHEIRO",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "50202",
+        "HoraChegadaPlanejada": "2026-12-11T22:52:12-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:01:14-03:00",
+        "PrevisaoChegada": 34
+      }
+    },
+    {
+      "Linha": "305",
+      "Destino": "T PRACA A",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "30317",
+        "HoraChegadaPlanejada": "2026-12-11T22:31:53-03:00",
+        "HoraChegadaPrevista": "2026-12-11T22:30:25-03:00",
+        "PrevisaoChegada": 3
+      }
+    },
+    {
+      "Linha": "938",
+      "Destino": "BUENO",
+      "Proximo": {
+        "Qualidade": "Tempo Real",
+        "NumeroOnibus": "50402",
+        "HoraChegadaPlanejada": "2026-12-11T23:36:22-03:00",
+        "HoraChegadaPrevista": "2026-12-11T23:36:22-03:00",
+        "PrevisaoChegada": 69
+      }
+    }
+  ]
+}
