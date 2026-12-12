@@ -11,7 +11,7 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 - [x] 07 — Rotas por hash
 - [x] 08 — Modelos de exibição
 - [x] 09 — Ferramentas de teste da interface
-- [ ] 10 — Painel de erro e atualizador periódico
+- [x] 10 — Painel de erro e atualizador periódico
 - [ ] 11 — Tela de busca e roteamento
 - [ ] 12 — Tela de previsões
 - [ ] 13 — Biblioteca de mapas Leaflet
