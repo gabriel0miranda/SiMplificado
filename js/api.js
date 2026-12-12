@@ -74,3 +74,50 @@ export async function buscarPrevisoes(numeroPonto, opcoes = {}) {
   );
   return normalizarPrevisoes(json);
 }
+
+export function normalizarPosicao(json) {
+  verificarEnvelope(json, 'posicao');
+  if (!Array.isArray(json.data) || json.data.length === 0) {
+    throw criarErro('RESPOSTA_INVALIDA', { operacao: 'posicao', motivo: 'campo "data" vazio ou ausente' });
+  }
+  const v = json.data[0] || {};
+  const posicao = v.Posicao || {};
+  const latitude = numeroOuNulo(posicao.Latitude);
+  const longitude = numeroOuNulo(posicao.Longitude);
+  if (latitude === null || longitude === null) {
+    throw criarErro('POSICAO_INVALIDA', { operacao: 'posicao', motivo: 'latitude ou longitude ausente' });
+  }
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+    throw criarErro('POSICAO_INVALIDA', { operacao: 'posicao', motivo: `coordenada fora do intervalo: ${latitude}, ${longitude}` });
+  }
+  if (latitude === 0 && longitude === 0) {
+    throw criarErro('POSICAO_INVALIDA', { operacao: 'posicao', motivo: 'coordenada 0, 0' });
+  }
+  const linha = v.Linha || {};
+  const destino = v.Destino || {};
+  const previsao = v.Previsao || {};
+  let acessivel = null;
+  if (v.Acessivel === 1 || v.Acessivel === true) acessivel = true;
+  if (v.Acessivel === 0 || v.Acessivel === false) acessivel = false;
+  return {
+    numeroOnibus: textoOuNulo(v.Numero),
+    linha: textoOuNulo(linha.LinhaNumero),
+    itinerario: textoOuNulo(linha.LinhaItinerario),
+    destino: textoOuNulo(destino.DestinoNome),
+    latitude,
+    longitude,
+    situacao: textoOuNulo(v.Situacao),
+    acessivel,
+    horaPrevista: textoOuNulo(previsao.HoraChegadaPrevista),
+    minutos: numeroOuNulo(previsao.PrevisaoChegada),
+  };
+}
+
+export async function buscarPosicao(numeroPonto, numeroOnibus, opcoes = {}) {
+  const json = await postarFormulario(
+    URL_BASE_API + CAMINHO_POSICAO,
+    { qryIdPontoParada: numeroPonto, qryIdVeiculo: numeroOnibus },
+    { ...opcoes, operacao: 'posicao' },
+  );
+  return normalizarPosicao(json);
+}

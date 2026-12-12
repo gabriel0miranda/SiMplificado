@@ -6,7 +6,7 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 - [x] 02 — Configuração e catálogo de erros
 - [x] 03 — Cliente HTTP com erros explicados
 - [x] 04 — API: previsões de chegada
-- [ ] 05 — API: posição do ônibus
+- [x] 05 — API: posição do ônibus
 - [ ] 06 — Validação do número do ponto e formatação de textos
 - [ ] 07 — Rotas por hash
 - [ ] 08 — Modelos de exibição
