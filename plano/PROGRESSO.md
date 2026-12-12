@@ -8,7 +8,7 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 - [x] 04 — API: previsões de chegada
 - [x] 05 — API: posição do ônibus
 - [x] 06 — Validação do número do ponto e formatação de textos
-- [ ] 07 — Rotas por hash
+- [x] 07 — Rotas por hash
 - [ ] 08 — Modelos de exibição
 - [ ] 09 — Ferramentas de teste da interface
 - [ ] 10 — Painel de erro e atualizador periódico
