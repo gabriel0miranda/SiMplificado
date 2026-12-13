@@ -1,2 +1,4 @@
 node_modules/
 .tmp-leaflet/
+simapp-caps.har
+flows-simapp
