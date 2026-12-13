@@ -13,7 +13,7 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 - [x] 09 — Ferramentas de teste da interface
 - [x] 11 — Tela de busca e roteamento
 - [x] 12 — Tela de previsões
-- [ ] 13 — Biblioteca de mapas Leaflet
+- [x] 13 — Biblioteca de mapas Leaflet
 - [ ] 14 — Tela do mapa
 - [ ] 15 — Estilo visual
 - [ ] 16 — Instalação como aplicativo (PWA)
