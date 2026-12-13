@@ -17,4 +17,4 @@ Marque `[x]` ao concluir cada tarefa. Uma tarefa só começa quando todas as ant
 - [x] 14 — Tela do mapa
 - [x] 15 — Estilo visual
 - [x] 16 — Instalação como aplicativo (PWA)
-- [ ] 17 — Verificação final
+- [x] 17 — Verificação final
