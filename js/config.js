@@ -10,6 +10,9 @@ function escolherUrlBaseApi() {
 export const URL_BASE_API = escolherUrlBaseApi();
 export const CAMINHO_PREVISOES = '/pontoparada/previsaochegada';
 export const CAMINHO_POSICAO = '/veiculo/recuperarposicao';
+export const CAMINHO_PONTOS_PROXIMOS = '/pontoparada/proximos';
 export const TEMPO_LIMITE_MS = 15000;
 export const INTERVALO_PREVISOES_MS = 30000;
 export const INTERVALO_POSICAO_MS = 15000;
+export const TEMPO_LIMITE_LOCALIZACAO_MS = 20000;
+export const ALCANCE_PONTOS_PROXIMOS_TEXTO = 'cerca de 1,6 km';

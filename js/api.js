@@ -1,6 +1,6 @@
 import { criarErro } from './erros.js';
 import { postarFormulario } from './http.js';
-import { URL_BASE_API, CAMINHO_PREVISOES, CAMINHO_POSICAO } from './config.js';
+import { URL_BASE_API, CAMINHO_PREVISOES, CAMINHO_POSICAO, CAMINHO_PONTOS_PROXIMOS } from './config.js';
 
 export function verificarEnvelope(json, operacao) {
   if (typeof json.status !== 'string' && typeof json.status !== 'boolean') {
@@ -120,4 +120,42 @@ export async function buscarPosicao(numeroPonto, numeroOnibus, opcoes = {}) {
     { ...opcoes, operacao: 'posicao' },
   );
   return normalizarPosicao(json);
+}
+
+function coordenadaOuNula(valor) {
+  if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null;
+  if (typeof valor !== 'string' || valor.trim() === '') return null;
+  const numero = Number(valor);
+  return Number.isFinite(numero) ? numero : null;
+}
+
+export function normalizarPontosProximos(json) {
+  verificarEnvelope(json, 'pontos-proximos');
+  if (!Array.isArray(json.data)) {
+    throw criarErro('RESPOSTA_INVALIDA', { operacao: 'pontos-proximos', motivo: 'campo "data" não é uma lista' });
+  }
+  const pontos = [];
+  for (const item of json.data) {
+    if (item === null || typeof item !== 'object') continue;
+    const numeroPonto = textoOuNulo(item.IdPontoParada);
+    const latitude = coordenadaOuNula(item.Latitude);
+    const longitude = coordenadaOuNula(item.Longitude);
+    if (numeroPonto === null || latitude === null || longitude === null) continue;
+    if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) continue;
+    if (latitude === 0 && longitude === 0) continue;
+    pontos.push({ numeroPonto, endereco: textoOuNulo(item.Endereco), latitude, longitude });
+  }
+  return pontos;
+}
+
+export async function buscarPontosProximos(latitude, longitude, opcoes = {}) {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    throw criarErro('ERRO_INESPERADO', { operacao: 'pontos-proximos', mensagemOriginal: `coordenada inválida para a busca: ${latitude}, ${longitude}` });
+  }
+  const json = await postarFormulario(
+    URL_BASE_API + CAMINHO_PONTOS_PROXIMOS,
+    { qryLatitude: latitude.toFixed(6), qryLongitude: longitude.toFixed(6) },
+    { ...opcoes, operacao: 'pontos-proximos' },
+  );
+  return normalizarPontosProximos(json);
 }

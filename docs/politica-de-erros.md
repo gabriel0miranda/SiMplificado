@@ -9,7 +9,7 @@ Esta política define como o SiMplificado trata erros e informações indisponí
 3. **Incerteza é declarada.** Quando o aplicativo não sabe a causa, ele diz que não sabe. Exemplo: sem resposta do servidor, ele não afirma "você está sem internet", pois também pode ser o servidor fora do ar.
 4. **A mensagem do servidor é repetida literalmente**, entre aspas, quando existe.
 5. **Dado velho nunca se passa por dado novo.** Toda lista e toda posição mostram a hora em que foram obtidas. Se uma atualização falha, o dado anterior continua visível, esmaecido e com o aviso "pode estar desatualizado". O *service worker* nunca guarda respostas da API.
-6. **Ausência de informação é informação.** Lista vazia, viagem sem ônibus identificado e posição do ponto desconhecida têm, cada uma, um texto explicativo.
+6. **Ausência de informação é informação.** Lista vazia, viagem sem ônibus identificado, posição do ponto desconhecida e ponto fora do alcance da busca têm, cada uma, um texto explicativo.
 
 ## Catálogo de erros
 
@@ -26,6 +26,8 @@ Todo erro exibido é um `ErroApp` criado por `criarErro(codigo, detalhes)` em `j
 | `POSICAO_INVALIDA` | latitude/longitude ausentes, fora do intervalo ou iguais a `0, 0` |
 | `ROTA_DESCONHECIDA` | o endereço depois do `#` não corresponde a nenhuma tela |
 | `MAPA_INDISPONIVEL` | o Leaflet não carregou ou as imagens do OpenStreetMap falharam |
+| `LOCALIZACAO_NEGADA` | o usuário ou o navegador recusou a permissão de localização |
+| `LOCALIZACAO_INDISPONIVEL` | o navegador não oferece localização, o aparelho não determinou a posição ou não respondeu em 20 segundos |
 | `ERRO_INESPERADO` | qualquer exceção não prevista, capturada pelos tratadores globais |
 
 ## Estados que não são erros, mas são explicados
@@ -35,7 +37,9 @@ Todo erro exibido é um `ErroApp` criado por `criarErro(codigo, detalhes)` em `j
 | lista de previsões vazia | o servidor não informou previsões; o aplicativo não sabe o motivo |
 | chegada pela tabela horária sem ônibus | não há ônibus identificado para localizar |
 | linha listada sem nenhuma chegada | o servidor listou a linha sem previsão |
-| posição do ponto no mapa | a API não informa a localização do ponto |
+| posição do ponto ainda desconhecida | a API não informa a localização do ponto; o aplicativo pode procurá-lo usando a localização do usuário |
+| ponto não encontrado perto do usuário | o usuário parece estar a mais de cerca de 1,6 km; o mapa mostra a posição dele e a hora em que foi obtida |
+| posição do ponto não pôde ser guardada | o ponto aparece, mas será preciso buscar de novo na próxima vez |
 | tipo de previsão desconhecido | repete o texto de `Qualidade` enviado pelo servidor |
 
 ## Falhas na própria inicialização

@@ -1,4 +1,4 @@
-const VERSAO = 'simplificado-v1';
+const VERSAO = 'simplificado-v2';
 
 const ARQUIVOS = [
   './',
@@ -17,6 +17,8 @@ const ARQUIVOS = [
   './js/erros.js',
   './js/formatar.js',
   './js/http.js',
+  './js/localizacao.js',
+  './js/localPonto.js',
   './js/modeloMapa.js',
   './js/modeloPrevisoes.js',
   './js/rotas.js',

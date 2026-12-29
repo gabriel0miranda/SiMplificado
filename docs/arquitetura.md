@@ -6,7 +6,7 @@ O SiMplificado é um site estático: HTML, CSS e JavaScript servidos como arquiv
 
 ### Por que essa forma
 
-- **Simplicidade:** o produto tem três telas e duas chamadas de API. Um framework traria mais código do que o próprio aplicativo.
+- **Simplicidade:** o produto tem três telas e três chamadas de API. Um framework traria mais código do que o próprio aplicativo.
 - **Modelos pequenos conseguem manter:** cada módulo tem poucas dezenas de linhas, com contrato claro e testes.
 - **Hospedagem trivial:** qualquer hospedagem estática com HTTPS serve (GitHub Pages, Cloudflare Pages, Netlify).
 
@@ -22,7 +22,7 @@ O SiMplificado é um site estático: HTML, CSS e JavaScript servidos como arquiv
 |---|---|---|
 | `#/` | busca | campo do número do ponto |
 | `#/ponto/954` | previsões | linhas, destinos, chegadas; botão para o mapa em cada ônibus identificado |
-| `#/ponto/954/onibus/50500` | mapa | marcador do ônibus, dados do veículo e coordenadas em texto |
+| `#/ponto/954/onibus/50500` | mapa | marcador do ônibus, dados do veículo e coordenadas em texto; marcador do ponto (ou do usuário) e distância em linha reta |
 
 O roteamento por hash faz o botão "voltar" funcionar e permite salvar o link de um ponto.
 
@@ -33,12 +33,14 @@ js/
   config.js           constantes (URL da API, tempos)
   erros.js            ErroApp, catálogo de erros, detalhes técnicos
   http.js             postarFormulario: POST + tempo limite + erros de rede
-  api.js              buscarPrevisoes, buscarPosicao, validação e normalização
+  api.js              buscarPrevisoes, buscarPosicao, buscarPontosProximos, validação e normalização
   validacao.js        validarNumeroPonto
   formatar.js         minutos, horas e descrição da qualidade
   rotas.js            lerRota e geradores de link
   modeloPrevisoes.js  ordena e prepara os itens da lista
   modeloMapa.js       prepara o resumo do ônibus
+  localPonto.js       encontra o ponto na lista, distância, ponto guardado no localStorage
+  localizacao.js      localização do navegador convertida em ErroApp
   atualizador.js      repetição periódica, pausada com a aba escondida
   app.js              roteamento, tratadores globais de erro, service worker
   ui/
@@ -75,6 +77,22 @@ Posição (saída de `normalizarPosicao`):
 ```js
 { numeroOnibus, linha, itinerario, destino, latitude, longitude, situacao, acessivel: boolean | null,
   horaPrevista, minutos }
+```
+
+## Posição do ponto no mapa
+
+A rota de posição do ônibus não informa onde fica o ponto. A tela do mapa resolve isso assim:
+
+1. Se a posição do ponto já está guardada no `localStorage` (chave `simplificado:ponto:<n>`), o marcador do ponto aparece direto, sem pedir localização.
+2. Caso contrário, a tela explica a limitação e oferece o botão "Mostrar o ponto no mapa". A localização só é pedida ao navegador depois desse toque.
+3. Com a localização, `buscarPontosProximos` consulta `/pontoparada/proximos`, e `encontrarPonto` procura o número do ponto na lista.
+4. Ponto encontrado: o marcador do ponto aparece e a posição é guardada no aparelho. Ponto não encontrado: um aviso diz que o usuário parece estar a mais de cerca de 1,6 km, e o mapa mostra a posição do usuário.
+5. Com o ponto (ou o usuário) e o ônibus no mapa, cada atualização da posição enquadra os dois e recalcula a distância em linha reta.
+
+Posição de um ponto (saída de `normalizarPontosProximos`):
+
+```js
+{ numeroPonto: '954', endereco: string | null, latitude: number, longitude: number }
 ```
 
 ## Cache e funcionamento sem internet

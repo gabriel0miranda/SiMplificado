@@ -5,7 +5,7 @@ import { CATALOGO_ERROS, ErroApp, criarErro, paraErroApp, textoDetalhesTecnicos 
 const CODIGOS = [
   'NUMERO_PONTO_INVALIDO', 'SEM_CONEXAO', 'TEMPO_ESGOTADO', 'HTTP_ERRO',
   'RESPOSTA_INVALIDA', 'API_RECUSOU', 'POSICAO_INVALIDA', 'ROTA_DESCONHECIDA',
-  'MAPA_INDISPONIVEL', 'ERRO_INESPERADO',
+  'MAPA_INDISPONIVEL', 'LOCALIZACAO_NEGADA', 'LOCALIZACAO_INDISPONIVEL', 'ERRO_INESPERADO',
 ];
 
 test('o catálogo tem todos os códigos e cada um tem textos', () => {

@@ -29,9 +29,11 @@ export const CATALOGO_ERROS = {
     explicacao: (d) => (d.mensagemServidor && String(d.mensagemServidor).trim() !== '')
       ? `O servidor da RMTC respondeu: "${String(d.mensagemServidor).trim()}"`
       : 'O servidor da RMTC recusou o pedido sem informar o motivo.',
-    oQueFazer: (d) => (d.operacao === 'posicao'
-      ? 'Espere alguns instantes e tente novamente. Se continuar, o ônibus pode estar sem sinal de localização.'
-      : 'Confira o número do ponto na placa e tente novamente.'),
+    oQueFazer: (d) => {
+      if (d.operacao === 'posicao') return 'Espere alguns instantes e tente novamente. Se continuar, o ônibus pode estar sem sinal de localização.';
+      if (d.operacao === 'pontos-proximos') return 'Tente novamente em alguns instantes. O ônibus continua sendo acompanhado normalmente.';
+      return 'Confira o número do ponto na placa e tente novamente.';
+    },
   },
   POSICAO_INVALIDA: {
     titulo: 'Posição do ônibus inválida',
@@ -47,6 +49,16 @@ export const CATALOGO_ERROS = {
     titulo: 'O mapa não pôde ser exibido',
     explicacao: (d) => `O desenho do mapa não carregou (${d.motivo || 'motivo não identificado'}). A posição do ônibus continua válida e está escrita abaixo em latitude e longitude.`,
     oQueFazer: 'Verifique sua internet. Você também pode abrir as coordenadas no link do OpenStreetMap.',
+  },
+  LOCALIZACAO_NEGADA: {
+    titulo: 'Sem permissão para usar sua localização',
+    explicacao: () => 'O navegador não liberou a sua localização para o aplicativo. Sem ela não dá para procurar o ponto no mapa. O ônibus continua sendo acompanhado normalmente.',
+    oQueFazer: 'Se quiser ver o ponto no mapa, permita a localização para este site nas configurações do navegador e toque de novo no botão.',
+  },
+  LOCALIZACAO_INDISPONIVEL: {
+    titulo: 'Sua localização não pôde ser obtida',
+    explicacao: (d) => `O aparelho não informou a sua posição (${d.motivo || 'motivo não identificado'}). O ônibus continua sendo acompanhado normalmente.`,
+    oQueFazer: 'Verifique se a localização (GPS) do aparelho está ligada e tente novamente.',
   },
   ERRO_INESPERADO: {
     titulo: 'Erro inesperado no aplicativo',

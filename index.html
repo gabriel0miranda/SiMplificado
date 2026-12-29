@@ -74,8 +74,13 @@
       <p id="estado-mapa" class="estado" aria-live="polite"></p>
       <button id="botao-atualizar-mapa" type="button">Atualizar agora</button>
       <div id="erro-mapa" hidden></div>
-      <div id="mapa" role="img" aria-label="Mapa com a posição do ônibus"></div>
-      <p class="dica">A API da RMTC não informa a localização do ponto, por isso o mapa mostra apenas o ônibus.</p>
+      <div id="mapa" role="img" aria-label="Mapa com a posição do ônibus e, quando conhecida, a do ponto"></div>
+      <div class="area-ponto">
+        <p id="aviso-ponto" class="aviso" role="status" hidden></p>
+        <p id="estado-ponto" class="dica" aria-live="polite"></p>
+        <button id="botao-localizar-ponto" type="button" hidden>Mostrar o ponto no mapa (usa sua localização)</button>
+        <div id="erro-ponto" hidden></div>
+      </div>
       <dl id="dados-posicao" class="dados-posicao"></dl>
       <a id="link-mapa-externo" href="#" target="_blank" rel="noopener" hidden>Abrir esta posição no OpenStreetMap</a>
     </section>

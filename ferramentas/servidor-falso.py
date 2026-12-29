@@ -15,6 +15,9 @@ Posição do ônibus (qualquer ponto):
   50500  posição real gravada (tests/fixtures/posicao-ok.json)
   7      posição com coordenada 0, 0 (POSICAO_INVALIDA)
   outro  "Não foi possível obter a posição" (status "false")
+Pontos próximos (qualquer coordenada):
+  resposta real gravada em volta do ponto 954 (tests/fixtures/pontos-proximos-ok.json).
+  Em #/ponto/954/onibus/50500 o ponto é encontrado; em #/ponto/1/onibus/50500, não.
 """
 import http.server
 import json
@@ -66,6 +69,9 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
                 dados['data'][0]['Posicao'] = {'Latitude': 0, 'Longitude': 0}
                 return self.responder(200, json.dumps(dados).encode('utf-8'))
             return self.responder(200, ler_fixture('posicao-indisponivel.json'))
+
+        if self.path.endswith('/pontoparada/proximos'):
+            return self.responder(200, ler_fixture('pontos-proximos-ok.json'))
 
         return self.responder(404, b'rota desconhecida', 'text/plain')
 

@@ -1,6 +1,6 @@
 # Referência da API do SiMapp (RMTC Goiânia)
 
-Este documento descreve as duas rotas da API do SiMapp usadas pelo aplicativo. As informações vêm de duas fontes: a captura `simapp-caps.har`, feita com o aplicativo oficial para iPhone em 11/12/2026, e chamadas de teste feitas em 12/12/2026. A API não tem documentação pública; tudo aqui é **observado**, não garantido.
+Este documento descreve as três rotas da API do SiMapp usadas pelo aplicativo. As informações vêm de duas fontes: a captura `simapp-caps.har`, feita com o aplicativo oficial para iPhone em 11/12/2026, e chamadas de teste feitas em 12/12/2026 e 29/12/2026. A API não tem documentação pública; tudo aqui é **observado**, não garantido.
 
 ## Características gerais
 
@@ -100,7 +100,7 @@ Resposta de sucesso (`tests/fixtures/posicao-ok.json`):
 Observações:
 
 - `Numero` é número, ao contrário de `NumeroOnibus` da outra rota, que é texto.
-- `PontoParada` veio vazio: a API **não informa** a posição do ponto. O mapa mostra só o ônibus.
+- `PontoParada` veio vazio (também numa chamada de 29/12/2026): esta rota **não informa** a posição do ponto. O aplicativo a obtém pela rota `/pontoparada/proximos`, descrita adiante.
 - `Acessivel` veio como `1`; supõe-se `0` para veículo sem acessibilidade.
 
 Respostas de erro observadas:
@@ -109,6 +109,39 @@ Respostas de erro observadas:
 |---|---|
 | ônibus sem posição disponível (frequente) | `{"status":"false","mensagem":"Não foi possível obter a posição deste veículo neste momento."}` |
 | veículo `0` ou vazio | `{"status":"false","mensagem":"Informe o número do ônibus que deseja acompanhar."}` |
+
+## Rota `/pontoparada/proximos`
+
+Devolve os pontos de parada próximos de uma coordenada. Ela não aparece na captura do aplicativo oficial; foi encontrada por teste em 29/12/2026. É a única forma conhecida de obter a posição de um ponto, porque não existe busca pelo número.
+
+Corpo do pedido: `qryLatitude=-16.669711&qryLongitude=-49.289261`.
+
+Exemplo de item de `data` (resposta completa em `tests/fixtures/pontos-proximos-ok.json`, consultada nas coordenadas do ponto 954):
+
+```json
+{
+  "IdPontoParada": "954",
+  "Endereco": "Avenida 24 De Outubro, St. Campinas - Goiania",
+  "Latitude": "-16.669711",
+  "Longitude": "-49.289261",
+  "Linhas": [{ "Numero": "005", "Itinerario": "Terminal Garavelo / T. Bandeiras / Campinas" }]
+}
+```
+
+Observações:
+
+- `IdPontoParada`, `Latitude` e `Longitude` vêm como **texto**.
+- O raio é fixo; nenhum parâmetro de raio foi aceito nos testes. Os pontos devolvidos chegam a cerca de 1,6 km pela fórmula de Haversine, e o aplicativo informa "cerca de 1,6 km".
+- Uma consulta devolveu entre 130 e 150 pontos na região de Campinas.
+- O aplicativo só envia números, formatados com 6 casas decimais.
+
+Respostas observadas:
+
+| Pedido | Resposta |
+|---|---|
+| coordenada fora da região (São Paulo) | `{"status":"true","mensagem":"","data":[]}` |
+| sem os campos | `{"status":"false","mensagem":"É necessário informar uma Latitude e uma Longitude válida para pesquisa"}` |
+| valor não numérico | `{"status":"false","mensagem":"Houve um erro no processamento de sua solicitação"}` |
 
 ## Pontos desconhecidos
 

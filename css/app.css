@@ -73,6 +73,11 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .desatualizado .lista-previsoes { opacity: 0.55; }
 
 #mapa { height: 55vh; min-height: 260px; border-radius: var(--raio); border: 1px solid var(--cor-borda); }
+.area-ponto { margin: 0.5rem 0 1rem; }
+.area-ponto .aviso {
+  background: #fff7ed; border-left: 6px solid #c2410c; border-radius: var(--raio);
+  padding: 0.6rem 0.8rem; font-weight: 600;
+}
 .dados-posicao { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: 0.3rem 0.75rem; }
 .dados-posicao dt { font-weight: 600; }
 .dados-posicao dd { margin: 0; }
